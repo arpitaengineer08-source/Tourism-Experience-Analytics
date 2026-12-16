@@ -16,6 +16,7 @@ Welcome to the documentation for **Tourism Experience Analytics**. This index he
 | Topic | Resource |
 |---|---|
 | System layers, data flow, leakage controls, and inference consistency | [Architecture](ARCHITECTURE.md) |
+| Understand regression, classification, and recommender metrics | [Model Evaluation Guide](MODEL_EVALUATION_GUIDE.md) |
 | Running tests and validating committed artifacts | [Validation and Reproducibility](VALIDATION_AND_REPRODUCIBILITY.md) |
 | Relational schema and business-query explanations | [SQL Documentation](../sql/SQL_DOCUMENTATION.md) |
 | Contribution workflow and analytics standards | [Contributing Guidelines](../CONTRIBUTING.md) |
@@ -30,7 +31,7 @@ Welcome to the documentation for **Tourism Experience Analytics**. This index he
 
 ## Reading model results responsibly
 
-Always read reported metrics alongside their evaluation method, sample size, and baseline. The project documents meaningful limitations: predictive performance is modest for some tasks, and observational patterns should not be interpreted as causal effects. See the [Model Card](../MODEL_CARD.md) and [Results Summary](../reports/results_summary.md) before reusing results in presentations or reports.
+Always read reported metrics alongside their evaluation method, sample size, and baseline. The project documents meaningful limitations: predictive performance is modest for some tasks, and observational patterns should not be interpreted as causal effects. See the [Model Card](../MODEL_CARD.md), [Model Evaluation Guide](MODEL_EVALUATION_GUIDE.md), and [Results Summary](../reports/results_summary.md) before reusing results in presentations or reports.
 
 ## Scope of this index
 
