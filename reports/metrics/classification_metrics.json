@@ -1,0 +1,197 @@
+{
+  "target": "VisitMode",
+  "classes": [
+    "Business",
+    "Couples",
+    "Family",
+    "Friends",
+    "Solo"
+  ],
+  "n_train": 42344,
+  "n_test": 10586,
+  "cv_folds": 3,
+  "train_class_distribution": {
+    "Couples": 0.40846400906858116,
+    "Family": 0.28750236160967313,
+    "Friends": 0.20678254298129606,
+    "Solo": 0.08549027016814661,
+    "Business": 0.011760816172303042
+  },
+  "imbalance_handling": "class_weight='balanced' (LR), 'balanced_subsample' (RF), balanced sample_weight (GB)",
+  "selection_rule": "highest mean cross-validated macro-F1 on the training split",
+  "best_model": "Random Forest",
+  "models": [
+    {
+      "model": "Logistic Regression",
+      "cv_F1_macro": 0.2725164894753053,
+      "cv_Accuracy": 0.3407331354908673,
+      "test_Accuracy": 0.35509163045531833,
+      "test_Precision_macro": 0.30653556813800703,
+      "test_Recall_macro": 0.37281474291787536,
+      "test_F1_macro": 0.2797831192320717,
+      "test_F1_weighted": 0.3831477441517515,
+      "train_seconds": 8.2
+    },
+    {
+      "model": "Random Forest",
+      "cv_F1_macro": 0.3233192949093404,
+      "cv_Accuracy": 0.4078027370633938,
+      "test_Accuracy": 0.42395616852446627,
+      "test_Precision_macro": 0.3396634182603298,
+      "test_Recall_macro": 0.4074817475380851,
+      "test_F1_macro": 0.340254671018949,
+      "test_F1_weighted": 0.43944440611935637,
+      "train_seconds": 13.9
+    },
+    {
+      "model": "Gradient Boosting",
+      "cv_F1_macro": 0.2978629166421177,
+      "cv_Accuracy": 0.3860996735370083,
+      "test_Accuracy": 0.39183827696958246,
+      "test_Precision_macro": 0.3255615592225212,
+      "test_Recall_macro": 0.4088294668742064,
+      "test_F1_macro": 0.30502874936765545,
+      "test_F1_weighted": 0.4108450503127917,
+      "train_seconds": 70.2
+    }
+  ],
+  "baseline_majority_class": {
+    "Accuracy": 0.40846400906858116,
+    "Precision_macro": 0.08169280181371623,
+    "Recall_macro": 0.2,
+    "F1_macro": 0.11600268276324614,
+    "F1_weighted": 0.23691460432093156
+  },
+  "baseline_stratified_random": {
+    "Accuracy": 0.29350085017948235,
+    "Precision_macro": 0.19499070602688615,
+    "Recall_macro": 0.19506137985278862,
+    "F1_macro": 0.19501149665901063,
+    "F1_weighted": 0.2933504594614403
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Business",
+      "Couples",
+      "Family",
+      "Friends",
+      "Solo"
+    ],
+    "matrix": [
+      [
+        56,
+        17,
+        16,
+        24,
+        12
+      ],
+      [
+        257,
+        2039,
+        784,
+        589,
+        655
+      ],
+      [
+        180,
+        682,
+        1481,
+        358,
+        342
+      ],
+      [
+        172,
+        632,
+        451,
+        581,
+        353
+      ],
+      [
+        65,
+        255,
+        106,
+        148,
+        331
+      ]
+    ]
+  },
+  "classification_report": {
+    "Business": {
+      "precision": 0.07671232876712329,
+      "recall": 0.448,
+      "f1-score": 0.13099415204678364,
+      "support": 125.0
+    },
+    "Couples": {
+      "precision": 0.5624827586206896,
+      "recall": 0.4715541165587419,
+      "f1-score": 0.5130205057239905,
+      "support": 4324.0
+    },
+    "Family": {
+      "precision": 0.52184637068358,
+      "recall": 0.48669076569175157,
+      "f1-score": 0.503655840843394,
+      "support": 3043.0
+    },
+    "Friends": {
+      "precision": 0.3417647058823529,
+      "recall": 0.2654179990863408,
+      "f1-score": 0.29879146310105426,
+      "support": 2189.0
+    },
+    "Solo": {
+      "precision": 0.19551092734790312,
+      "recall": 0.36574585635359114,
+      "f1-score": 0.2548113933795227,
+      "support": 905.0
+    },
+    "accuracy": 0.42395616852446627,
+    "macro avg": {
+      "precision": 0.3396634182603298,
+      "recall": 0.4074817475380851,
+      "f1-score": 0.340254671018949,
+      "support": 10586.0
+    },
+    "weighted avg": {
+      "precision": 0.4680524585101275,
+      "recall": 0.42395616852446627,
+      "f1-score": 0.43944440611935637,
+      "support": 10586.0
+    }
+  },
+  "feature_importance_grouped": {
+    "VisitYear": 0.1032092214685457,
+    "AttractionId": 0.09319874483507673,
+    "UserCountry": 0.08622722028370412,
+    "AttractionType": 0.07765859811730894,
+    "AttrVisitsHist": 0.07568559678075369,
+    "UserCity": 0.0703361866482828,
+    "VisitMonth": 0.06300389699908197,
+    "MonthCos": 0.05967453339574276,
+    "MonthSin": 0.05667154767597103,
+    "UserRegion": 0.05458423851939906,
+    "VisitSeason": 0.05022016996965063,
+    "UserContinent": 0.0336431378096785,
+    "AttractionDestination": 0.03199264240624144,
+    "IsDomesticVisitor": 0.03162258473880059,
+    "UserCity_infrequent": 0.027235976624828337
+  },
+  "permutation_importance_f1_drop": {
+    "AttractionId": 0.014295101731824448,
+    "AttractionDestination": 0.01232926838046742,
+    "VisitYear": 0.01131300116656351,
+    "IsDomesticVisitor": 0.008403385794138777,
+    "PriorShare_Family": 0.005553062189860014,
+    "UserCity": 0.005503161182410028,
+    "PriorShare_Solo": 0.005157509502672501,
+    "UserCountry": 0.004919216310679024,
+    "UserRegion": 0.00462668457277247,
+    "PriorShare_Couples": 0.004491479974024197,
+    "PriorShare_Business": 0.004360838276398678,
+    "PriorVisits": 0.0026039940007543025
+  },
+  "accuracy_test_rows_with_prior_history": 0.4864864864864865,
+  "accuracy_test_rows_without_prior_history": 0.4107142857142857,
+  "share_test_rows_with_prior_history": 0.17475911581333836
+}

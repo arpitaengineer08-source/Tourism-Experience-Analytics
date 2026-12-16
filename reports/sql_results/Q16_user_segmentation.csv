@@ -1,0 +1,5 @@
+segment,users,pct_users,avg_rating
+"Occasional fans (<=2 visits, avg>=4)",23190,69.16,4.578
+"Occasional critics (<=2 visits, avg<4)",6255,18.65,2.668
+"Loyal advocates (3+ visits, avg>=4)",2888,8.61,4.447
+"Frequent critics (3+ visits, avg<4)",1197,3.57,3.38

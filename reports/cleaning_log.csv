@@ -1,0 +1,46 @@
+table,check,rows_affected,action,severity
+continent,duplicate primary key,0,none found - keys are unique,info
+region,duplicate primary key,0,none found - keys are unique,info
+country,duplicate primary key,0,none found - keys are unique,info
+city,duplicate primary key,0,none found - keys are unique,info
+type,duplicate primary key,0,none found - keys are unique,info
+mode,duplicate primary key,0,none found - keys are unique,info
+continent,placeholder '-' label,1,relabelled to 'Unknown' (ContinentId 0 kept),info
+region,placeholder '-' label,1,relabelled to 'Unspecified' (RegionId 0 kept),info
+country,placeholder '-' label,1,relabelled to 'Unknown',info
+country,country rows named after a continent with RegionId 0,2,renamed to '<Continent> (country unspecified)' so they are not mistaken for real countries,warning
+city,missing CityName,1,filled with 'Unknown',info
+city,placeholder '-' CityName,8,relabelled to 'Unknown' (CityId 0 kept),info
+city,same CityName reused by different CityId,376,kept - different cities/countries legitimately share names; CityId is the key,info
+type,attraction types,17,"17 fine-grained types, unique ids",info
+user,duplicate UserId,0,none found,info
+user,missing CityId,4,set to CityId 0 (Unknown city) instead of dropping the user,warning
+user,RegionId contradicts the region of the user's country,1,RegionId replaced by the region of the CountryId (Country table is the authority),warning
+user,RegionId = 0 (unspecified region),19,kept as 'Unspecified' region; continent kept from the user record,warning
+user,ContinentId contradicts the region's continent,1,corrected from Region table,info
+user,referential integrity CityId,0,all keys exist,info
+user,referential integrity CountryId,0,all keys exist,info
+user,referential integrity RegionId,0,all keys exist,info
+user,referential integrity ContinentId,0,all keys exist,info
+transaction,duplicate TransactionId,0,none found,info
+transaction,fully duplicated rows,0,none found,info
+transaction,Rating outside 1-5,0,none found,info
+transaction,VisitMonth outside 1-12,0,none found,info
+transaction,VisitYear range,0,"2013-2022; 2020-2022 volumes are very low (see EDA) and are kept, not treated as errors",info
+transaction,missing values,0,none found,info
+transaction,referential integrity UserId,0,all exist,info
+transaction,referential integrity VisitMode,0,all exist,info
+transaction,VisitMode = 0 ('-'),0,none present,info
+transaction,same user rated the same attraction more than once (different TransactionId),7655,kept as genuine repeat visits (flag UserAttractionOccurrence); the CF matrix averages them,info
+transaction,outlier users by visit count (> Q3+3*IQR),551,kept; flagged heavy users above 5 visits (max 59),info
+item,duplicate AttractionId,0,none found,info
+updated_item,duplicate AttractionId,0,none found,info
+item vs updated_item,Item ids missing from Updated_Item,0,none - Updated_Item is a superset,info
+item vs updated_item,conflicting values on the 30 shared ids,0,"conflicts by field: {'city': 0, 'name': 0, 'address': 0, 'type': 0}; Updated_Item chosen as master (superset)",info
+attractions,coarse/non-numeric AttractionTypeId labels,1668,kept as AttractionTypeGroup; fine AttractionType set to 'Unclassified (catalogue)',warning
+attractions,numeric AttractionTypeId not in Type table,0,none,info
+attractions,"Item.xlsx city IDs 1/2/3 resolve to Douala/South Region/N'Djamena (Cameroon/Chad) but the attraction names and addresses are in Indonesia (Bali, Malang, Yogyakarta)",30,"AttractionCityId remapped to City.xlsx entries Bali (3013), Malang (3156), Yogyakarta (3296); original id preserved in AttractionCityIdOriginal; 16/30 addresses explicitly contain 'Indonesia'",warning
+attractions,referential integrity AttractionCityId,0,all exist,info
+attractions,same attraction name repeated within the same city (different AttractionId),133,kept but flagged; recommender de-duplicates by name+city,warning
+attractions,catalogue rows without any transaction,1668,kept as unrated catalogue (content-based discovery only),warning
+attractions,attractions in Transaction.xlsx missing from master,0,none,info

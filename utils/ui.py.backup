@@ -1,0 +1,66 @@
+"""Shared visual design: CSS theme, KPI cards, page headers, geo selector."""
+from __future__ import annotations
+
+import streamlit as st
+
+PRIMARY, ACCENT, INK, MUTED = "#0B6E4F", "#F4A259", "#12263A", "#5C6B7A"
+COLORWAY = ["#0B6E4F", "#F4A259", "#2E86AB", "#C44536", "#7B6D8D", "#3D5A80", "#8AB17D", "#E9C46A"]
+
+CSS = f"""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+html, body, [class*="css"] {{ font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }}
+.block-container {{ padding-top: 1.6rem; max-width: 1250px; }}
+.ti-hero {{ background: linear-gradient(120deg, {PRIMARY} 0%, #12263A 100%); color: #fff; padding: 1.4rem 1.8rem; border-radius: 16px; margin-bottom: 1.2rem; }}
+.ti-hero h1 {{ font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; margin: 0; letter-spacing: .5px; color: #fff; }}
+.ti-hero p {{ margin: .25rem 0 0 0; opacity: .85; font-size: .95rem; color: #fff; }}
+.ti-kpi {{ background: #fff; border: 1px solid #E3E8EE; border-left: 5px solid {PRIMARY}; border-radius: 12px; padding: .9rem 1.1rem; box-shadow: 0 1px 3px rgba(18,38,58,.06); }}
+.ti-kpi .v {{ font-size: 1.7rem; font-weight: 700; color: {INK}; line-height: 1.1; }}
+.ti-kpi .l {{ font-size: .78rem; color: {MUTED}; text-transform: uppercase; letter-spacing: .06em; }}
+.ti-kpi .s {{ font-size: .75rem; color: {MUTED}; }}
+.ti-card {{ background: #fff; border: 1px solid #E3E8EE; border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: .8rem; box-shadow: 0 1px 3px rgba(18,38,58,.05); color: {INK}; }}
+.ti-card h4 {{ margin: 0 0 .4rem 0; color: {PRIMARY}; }}
+.ti-note {{ background: #FFF7EC; border-left: 4px solid {ACCENT}; padding: .6rem .9rem; border-radius: 8px; font-size: .88rem; color: {INK}; margin: .5rem 0 1rem 0; }}
+.ti-big {{ font-size: 3rem; font-weight: 700; color: {PRIMARY}; line-height: 1; }}
+section[data-testid="stSidebar"] {{ background: #F4F7F6; }}
+</style>
+"""
+
+
+def inject_css() -> None:
+    st.markdown(CSS, unsafe_allow_html=True)
+
+
+def hero(title: str, subtitle: str) -> None:
+    st.markdown(f'<div class="ti-hero"><h1>{title}</h1><p>{subtitle}</p></div>', unsafe_allow_html=True)
+
+
+def kpi(col, label: str, value: str, sub: str = "") -> None:
+    col.markdown(f'<div class="ti-kpi"><div class="l">{label}</div><div class="v">{value}</div><div class="s">{sub}</div></div>', unsafe_allow_html=True)
+
+
+def note(text: str) -> None:
+    st.markdown(f'<div class="ti-note">{text}</div>', unsafe_allow_html=True)
+
+
+def style_fig(fig, height: int = 380):
+    fig.update_layout(height=height, margin=dict(l=10, r=10, t=50, b=10), colorway=COLORWAY, font=dict(family="Inter, Segoe UI, sans-serif"),
+                      title_font=dict(size=16), plot_bgcolor="rgba(0,0,0,0)")
+    return fig
+
+
+def geo_selector(geo, key: str, defaults: dict | None = None) -> dict:
+    """Cascading continent -> region -> country -> city selector backed by the data."""
+    d = defaults or {}
+    conts = sorted(geo.UserContinent.unique())
+    c1, c2 = st.columns(2)
+    cont = c1.selectbox("Continent", conts, index=conts.index(d["UserContinent"]) if d.get("UserContinent") in conts else 0, key=f"{key}_cont",
+                        help="Continent where the traveller lives.")
+    regs = sorted(geo[geo.UserContinent == cont].UserRegion.unique())
+    reg = c2.selectbox("Region", regs, index=regs.index(d["UserRegion"]) if d.get("UserRegion") in regs else 0, key=f"{key}_reg")
+    c3, c4 = st.columns(2)
+    ctrs = sorted(geo[(geo.UserContinent == cont) & (geo.UserRegion == reg)].UserCountry.unique())
+    ctry = c3.selectbox("Country", ctrs, index=ctrs.index(d["UserCountry"]) if d.get("UserCountry") in ctrs else 0, key=f"{key}_ctry")
+    cities = sorted(geo[(geo.UserContinent == cont) & (geo.UserRegion == reg) & (geo.UserCountry == ctry)].UserCity.unique())
+    city = c4.selectbox("City", cities, index=cities.index(d["UserCity"]) if d.get("UserCity") in cities else 0, key=f"{key}_city")
+    return {"UserContinent": cont, "UserRegion": reg, "UserCountry": ctry, "UserCity": city}

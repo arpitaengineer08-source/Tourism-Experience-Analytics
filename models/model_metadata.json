@@ -1,0 +1,9 @@
+{
+  "sklearn_version": "1.7.2",
+  "pandas_version": "2.3.3",
+  "python": "3.10.13",
+  "regression_best": "Random Forest",
+  "classification_best": "Random Forest",
+  "trained_at": "2026-12-16 15:08:52",
+  "training_seconds": 162.4
+}

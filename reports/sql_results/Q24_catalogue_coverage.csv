@@ -1,0 +1,7 @@
+type_group,rated_attractions,unrated_catalogue_rows,total
+Museum,2,367,369
+Temple,4,340,344
+Park,8,318,326
+Market,1,325,326
+Beach,6,318,324
+Other,9,0,9

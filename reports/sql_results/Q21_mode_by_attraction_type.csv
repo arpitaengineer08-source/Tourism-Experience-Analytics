@@ -1,0 +1,85 @@
+type_label,visit_mode,visits,pct_within_type
+Ancient Ruins,Couples,206,35.46
+Ancient Ruins,Family,156,26.85
+Ancient Ruins,Friends,119,20.48
+Ancient Ruins,Solo,87,14.97
+Ancient Ruins,Business,13,2.24
+Ballets,Couples,116,30.77
+Ballets,Friends,109,28.91
+Ballets,Family,80,21.22
+Ballets,Solo,58,15.38
+Ballets,Business,14,3.71
+Beaches,Couples,4964,45.47
+Beaches,Family,2894,26.51
+Beaches,Friends,1971,18.05
+Beaches,Solo,935,8.56
+Beaches,Business,153,1.4
+Caverns & Caves,Friends,57,42.22
+Caverns & Caves,Couples,38,28.15
+Caverns & Caves,Family,18,13.33
+Caverns & Caves,Solo,17,12.59
+Caverns & Caves,Business,5,3.7
+Flea & Street Markets,Couples,409,30.89
+Flea & Street Markets,Family,310,23.41
+Flea & Street Markets,Friends,309,23.34
+Flea & Street Markets,Solo,243,18.35
+Flea & Street Markets,Business,53,4.0
+Historic Sites,Couples,281,35.21
+Historic Sites,Friends,224,28.07
+Historic Sites,Family,167,20.93
+Historic Sites,Solo,109,13.66
+Historic Sites,Business,17,2.13
+History Museums,Friends,321,32.82
+History Museums,Couples,249,25.46
+History Museums,Family,242,24.74
+History Museums,Solo,130,13.29
+History Museums,Business,36,3.68
+National Parks,Friends,206,40.31
+National Parks,Family,141,27.59
+National Parks,Couples,86,16.83
+National Parks,Solo,58,11.35
+National Parks,Business,20,3.91
+Nature & Wildlife Areas,Couples,6391,48.23
+Nature & Wildlife Areas,Family,3125,23.58
+Nature & Wildlife Areas,Friends,2467,18.62
+Nature & Wildlife Areas,Solo,1209,9.12
+Nature & Wildlife Areas,Business,59,0.45
+Neighborhoods,Friends,13,29.55
+Neighborhoods,Couples,12,27.27
+Neighborhoods,Solo,12,27.27
+Neighborhoods,Family,6,13.64
+Neighborhoods,Business,1,2.27
+Points of Interest & Landmarks,Couples,2906,46.48
+Points of Interest & Landmarks,Friends,1357,21.71
+Points of Interest & Landmarks,Family,1298,20.76
+Points of Interest & Landmarks,Solo,646,10.33
+Points of Interest & Landmarks,Business,45,0.72
+Religious Sites,Couples,2990,44.55
+Religious Sites,Family,1706,25.42
+Religious Sites,Friends,1464,21.81
+Religious Sites,Solo,474,7.06
+Religious Sites,Business,77,1.15
+Spas,Solo,12,42.86
+Spas,Couples,8,28.57
+Spas,Friends,6,21.43
+Spas,Family,2,7.14
+Speciality Museums,Friends,13,41.94
+Speciality Museums,Family,9,29.03
+Speciality Museums,Couples,5,16.13
+Speciality Museums,Solo,3,9.68
+Speciality Museums,Business,1,3.23
+Volcanos,Friends,819,35.33
+Volcanos,Family,615,26.53
+Volcanos,Couples,518,22.35
+Volcanos,Solo,276,11.91
+Volcanos,Business,90,3.88
+Water Parks,Family,3942,61.32
+Water Parks,Couples,1359,21.14
+Water Parks,Friends,1000,15.55
+Water Parks,Solo,107,1.66
+Water Parks,Business,21,0.33
+Waterfalls,Couples,1082,48.2
+Waterfalls,Family,506,22.54
+Waterfalls,Friends,490,21.83
+Waterfalls,Solo,149,6.64
+Waterfalls,Business,18,0.8

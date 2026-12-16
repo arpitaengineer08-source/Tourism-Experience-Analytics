@@ -1,0 +1,100 @@
+{
+  "overview": {
+    "shows": "Dataset size, activity per user and how many catalogue attractions actually have ratings.",
+    "pattern": "52,930 visits by 33,530 users in 153 origin countries, covering 2013-2022. 68% of users appear only once, and only 30 of 1,698 catalogue attractions have any rating.",
+    "why": "Most users have a single data point, so personalisation must rely on cohort/context signals; the unrated catalogue cannot be evaluated.",
+    "action": "Collect ratings for the remaining catalogue attractions and encourage a second review to enrich user profiles.",
+    "figure": "eda_01_overview.png"
+  },
+  "users_by_continent": {
+    "shows": "Number of distinct users per origin continent.",
+    "pattern": "Australia & Oceania (29%) and Asia (29%) lead; Africa is smallest (1.8%).",
+    "why": "The visitor base is concentrated in three origin markets, which concentrates commercial risk.",
+    "action": "Keep campaigns focused on Australia & Oceania, Asia and Europe, and test small pilots in Africa before investing heavily.",
+    "figure": "eda_02_users_continent.png"
+  },
+  "users_by_country_region": {
+    "shows": "Top origin countries and regions by number of users.",
+    "pattern": "Australia alone supplies 26% of users; the top 3 countries (Australia, United Kingdom, United States) supply 50%.",
+    "why": "A small set of countries dominates demand.",
+    "action": "Prioritise partnerships, language support and payment options for Australia, United Kingdom, United States.",
+    "figure": "eda_03_users_country_region.png"
+  },
+  "popular_attractions": {
+    "shows": "Visit counts of the 12 most visited attractions.",
+    "pattern": "'Sacred Monkey Forest Sanctuary' accounts for 25% of all visits; the top 3 account for 48%.",
+    "why": "Demand is highly concentrated on a few sites, which suggests capacity pressure there and under-used alternatives elsewhere.",
+    "action": "Promote lesser-visited high-rated attractions as alternatives to spread visitors.",
+    "figure": "eda_04_popular_attractions.png"
+  },
+  "type_popularity_rating": {
+    "shows": "Popularity (visits) and satisfaction (mean rating) of each attraction type; types with few attractions can be driven by a single site.",
+    "pattern": "Among types with 500+ visits the best rated is Water Parks (4.65) and the lowest is Historic Sites (3.54). Nature & Wildlife Areas is the most visited type (13,251 visits).",
+    "why": "Popularity and satisfaction do not move together; each type is represented by only a handful of attractions, so type effects are partly attraction effects (hypothesis).",
+    "action": "Investigate service quality at Historic Sites sites (crowding, facilities) before scaling promotion.",
+    "figure": "eda_05_type_popularity_rating.png"
+  },
+  "rating_distribution": {
+    "shows": "How ratings are distributed overall and across attractions.",
+    "pattern": "79% of ratings are 4-5 stars and 6.2% are 1-2 stars (mean 4.16, sd 0.97).",
+    "why": "Ratings are strongly skewed upwards (typical of review data), leaving little variance for models to explain.",
+    "action": "Track the share of 1-2 star ratings per attraction (not just the mean) as the early-warning KPI.",
+    "figure": "eda_06_rating_distribution.png"
+  },
+  "visit_mode": {
+    "shows": "Distribution of travel-party types and their satisfaction.",
+    "pattern": "Couples (41%) and Family (29%) dominate; Business is only 1.2%. Mean ratings range from 4.09 to 4.31.",
+    "why": "This is a leisure-dominated destination mix; the very small Business class also makes Business hard to predict.",
+    "action": "Build couple and family packages first; treat business travel as a niche requiring a different product.",
+    "figure": "eda_07_visit_mode.png"
+  },
+  "mode_vs_demographics": {
+    "shows": "Row-normalised share of visit modes per origin continent, with a chi-square test of independence.",
+    "pattern": "Family share is highest for Australia & Oceania (39%) and Couples share highest for Europe (51%). Chi-square p<0.001, Cramer's V=0.11.",
+    "why": "Visit mode depends on origin continent (statistically significant), but the effect is modest, which explains why demographics alone predict visit mode only weakly.",
+    "action": "Tailor creative: family packages for Australia & Oceania-origin markets, romantic packages for Europe-origin markets.",
+    "figure": "eda_08_mode_vs_continent.png"
+  },
+  "monthly_trends": {
+    "shows": "Visit volume and mean rating per calendar month for the 7 full pre-pandemic years.",
+    "pattern": "Peak month is Aug (4,974 visits) and the quietest is Feb (3,510); peak/low ratio 1.42. Best-rated month: Sep (4.23); lowest: Dec (4.07).",
+    "why": "Demand rises mid-year (Jul-Oct) and dips in Feb-Mar and Nov; school holidays and weather are plausible but untested explanations.",
+    "action": "Run off-peak promotions in the low months and add capacity/staffing planning for Jul-Oct.",
+    "figure": "eda_09_monthly.png"
+  },
+  "yearly_trends": {
+    "shows": "Annual visit counts and mean rating.",
+    "pattern": "Visits peak in 2016 (12,823) and fall to 5,913 in 2019 and only 529 in 2020, 35 in 2021 and 247 in 2022 (2022 is partial).",
+    "why": "The decline after the peak and the collapse from 2020 are consistent with the pandemic (hypothesis) but may also reflect how the dataset was sampled.",
+    "action": "Do not extrapolate trends from 2020-2022; use 2013-2019 for seasonality and demand planning.",
+    "figure": "eda_10_yearly.png"
+  },
+  "top_attraction_cities": {
+    "shows": "Visits by the (corrected) attraction destination. The data only contains three destinations.",
+    "pattern": "Bali receives 85% of all visits; Malang only 1.6%.",
+    "why": "'Top cities' collapses to three Indonesian destinations because only 30 attractions have transactions.",
+    "action": "Develop Malang and Yogyakarta as complements to Bali with multi-destination itineraries.",
+    "figure": "eda_11_destinations.png"
+  },
+  "geographic_rating_patterns": {
+    "shows": "Satisfaction by origin country (countries with 200+ visits only).",
+    "pattern": "Mean rating ranges from 3.81 (Denmark) to 4.27 (Indonesia).",
+    "why": "Visitors from different markets rate differently; expectations or cultural rating styles may differ (hypothesis).",
+    "action": "Review the experience of Denmark-origin visitors (language, expectations) and set expectations in pre-trip content.",
+    "figure": "eda_12_geography_rating.png"
+  },
+  "user_activity": {
+    "shows": "Whether more active users rate differently.",
+    "pattern": "32% of users visited more than once; users with 1 visit average 4.17 vs 4.13 for 6+ visits (max visits by one user: 59).",
+    "why": "Rating level changes only slightly with activity, so repeat visitors are not dramatically happier or less happy.",
+    "action": "Use the 32% repeat base for loyalty offers, and investigate why 68% never return (data covers one destination group only).",
+    "figure": "eda_13_user_activity.png"
+  },
+  "correlation": {
+    "shows": "Spearman correlations between numeric features. UserAvgRating/AttractionAvgRating are whole-data descriptive aggregates that include the row's own rating and are NOT used as model inputs.",
+    "pattern": "Rating correlates 0.28 with attraction average and 0.84 with user average (the latter is inflated by the row itself). Rating differs significantly between attraction types (ANOVA p<0.001).",
+    "why": "Which attraction is visited explains part of the rating, but most variation is individual and unexplained.",
+    "action": "Focus on attraction-level service improvements; do not expect demographic targeting to explain satisfaction.",
+    "figure": "eda_14_correlation.png"
+  }
+}

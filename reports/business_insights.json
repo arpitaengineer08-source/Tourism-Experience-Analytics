@@ -1,0 +1,82 @@
+[
+  {
+    "theme": "Tourism hotspots",
+    "finding": "'Sacred Monkey Forest Sanctuary' receives 25% of visits and the top 3 attractions 48%.",
+    "interpretation": "Hypothesis: a few iconic sites act as anchors for itineraries, so crowding risk is concentrated there.",
+    "impact": "Over-reliance on anchor sites strains capacity and leaves other sites under-used.",
+    "recommendation": "Introduce timed tickets/off-peak incentives at the top sites and bundle them with lesser-visited, well-rated attractions.",
+    "evidence": "Visit shares from the transaction table; 30 rated attractions in total."
+  },
+  {
+    "theme": "Underperforming attractions",
+    "finding": "Highest-impact below-average attractions: Kuta Beach - Bali (3.42 avg, 23% rated 1-2, 2,765 visits); Seminyak Beach (3.80 avg, 13% rated 1-2, 2,914 visits); Tegenungan Waterfall (3.90 avg, 9% rated 1-2, 2,190 visits). Overall average is 4.16.",
+    "interpretation": "Hypothesis: crowding, facilities or expectation gaps (e.g. weather-dependent beaches) drive lower scores; the data has no review text to confirm causes.",
+    "impact": "These sites combine large audiences with weaker satisfaction, so improvements reach many visitors.",
+    "recommendation": "Audit operations at these sites first, publish realistic expectations (best time to visit, crowd levels), and track the 1-2 star share quarterly.",
+    "evidence": "Opportunity score = visits x (overall mean - attraction mean), SQL query Q14."
+  },
+  {
+    "theme": "Seasonal demand",
+    "finding": "Pre-pandemic demand peaks in Aug (4,974 visits) and bottoms in Feb (3,510); peak is 1.42x the low month.",
+    "interpretation": "Hypothesis: school holidays and the dry season concentrate travel in Jul-Oct.",
+    "impact": "Uneven demand leads to idle capacity in Feb-Mar/Nov and congestion in peak months.",
+    "recommendation": "Offer shoulder-season bundles for Feb-Mar and dynamic pricing for Jul-Oct.",
+    "evidence": "2013-2019 monthly visits (Q03, EDA figure 9); 2020-2022 excluded because volumes collapse."
+  },
+  {
+    "theme": "Visit mode patterns",
+    "finding": "Couples (41%) and Family (29%) dominate; Family share is 39% for Australia & Oceania vs 19% for America; Couples reach 51% for Europe.",
+    "interpretation": "Hypothesis: origin markets differ in travel culture and trip length, shifting the party mix.",
+    "impact": "Different party types need different products (family rooms vs romantic experiences).",
+    "recommendation": "Run family-oriented campaigns in Australia & Oceania and couple/honeymoon campaigns in Europe.",
+    "evidence": "Chi-square test of continent vs visit mode (EDA figure 8), SQL Q09."
+  },
+  {
+    "theme": "Attraction preferences",
+    "finding": "Water Parks draws the highest family share (61%) while Nature & Wildlife Areas draws the highest couples share (48%) among types with 500+ visits.",
+    "interpretation": "Hypothesis: activity-based sites suit groups with children, scenic/relaxed sites suit couples.",
+    "impact": "Marketing can match attraction type to the visitor party type.",
+    "recommendation": "Feature Water Parks in family packages and Nature & Wildlife Areas in couples packages.",
+    "evidence": "Row-normalised attraction type x visit mode table (SQL Q21)."
+  },
+  {
+    "theme": "Customer retention",
+    "finding": "68% of users appear once; 32% return, and 8.6% are 'loyal advocates' (3+ visits, avg >= 4). Repeat visitors rate about the same as one-time visitors (4.17 vs 4.15).",
+    "interpretation": "Fact: satisfaction is similar for both groups, so low return is not explained by lower ratings. Hypothesis: the destination is a one-off trip for most travellers.",
+    "impact": "Retention gains must come from engagement and cross-destination offers rather than fixing satisfaction alone.",
+    "recommendation": "Launch post-trip offers for other destinations (Malang, Yogyakarta) and a loyalty programme for the repeat segment.",
+    "evidence": "Visits per user distribution (Q10) and segmentation (Q16)."
+  },
+  {
+    "theme": "Customer segments",
+    "finding": "Domestic (Indonesian) visitors rate 4.27 vs 4.15 for international visitors, and give 1-2 stars 3.8% vs 6.5% of the time; they are 9% of visits.",
+    "interpretation": "Hypothesis: locals have lower expectations/better local knowledge; international visitors face logistics and expectation gaps.",
+    "impact": "The international segment (the bulk of volume) is slightly less satisfied.",
+    "recommendation": "Improve pre-arrival information and transport/ticketing for international visitors.",
+    "evidence": "SQL Q18."
+  },
+  {
+    "theme": "Marketing opportunities",
+    "finding": "Australia (25%), United Kingdom (13%) and United States (12%) supply 50% of visits.",
+    "interpretation": "Fact: demand is concentrated in a few source markets. Hypothesis: flight connectivity and marketing history explain this.",
+    "impact": "Concentration risk; growth markets are small.",
+    "recommendation": "Defend the top markets with partnerships and build secondary markets such as Indonesia and Singapore.",
+    "evidence": "Origin-country shares (Q05)."
+  },
+  {
+    "theme": "Destination balance",
+    "finding": "Bali: 45,170 visits, 4.18 avg; Yogyakarta: 6,931 visits, 4.00 avg; Malang: 829 visits, 4.37 avg.",
+    "interpretation": "Fact: Bali dominates volume while Malang scores highest but has few visits. Hypothesis: awareness, not quality, limits Malang.",
+    "impact": "High-satisfaction destinations are under-exploited.",
+    "recommendation": "Promote Malang (Bromo area) in multi-destination itineraries and investigate Yogyakarta's lower satisfaction.",
+    "evidence": "Q17; Malang has few ratings so its mean is less reliable."
+  },
+  {
+    "theme": "Predictive modelling",
+    "finding": "Best rating model (Random Forest) reaches R2=0.15 (RMSE 0.90 vs 0.97 for a constant); best visit-mode model (Random Forest) reaches accuracy 0.42 and macro-F1 0.34 vs majority-class accuracy 0.41.",
+    "interpretation": "Fact: models beat naive baselines but leave most variance unexplained. Hypothesis: satisfaction and party type depend on individual factors not captured (trip length, budget, weather).",
+    "impact": "Predictions are suitable for coarse prioritisation, not individual-level guarantees.",
+    "recommendation": "Use rating predictions to flag at-risk attraction/visitor combinations; use visit-mode probabilities to rank campaign audiences rather than to decide a single label; collect richer features.",
+    "evidence": "Held-out test metrics in reports/metrics/*.json."
+  }
+]

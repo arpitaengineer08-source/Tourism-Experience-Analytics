@@ -1,0 +1,26 @@
+user_continent,visit_mode,visits,pct_within_continent
+Africa,Couples,451,49.02
+Africa,Family,202,21.96
+Africa,Friends,197,21.41
+Africa,Solo,66,7.17
+Africa,Business,4,0.43
+America,Couples,3560,43.48
+America,Friends,1915,23.39
+America,Family,1560,19.05
+America,Solo,1051,12.84
+America,Business,101,1.23
+Asia,Couples,5228,33.31
+Asia,Family,4891,31.16
+Asia,Friends,3715,23.67
+Asia,Solo,1491,9.5
+Asia,Business,369,2.35
+Australia & Oceania,Family,5833,39.27
+Australia & Oceania,Couples,5554,37.4
+Australia & Oceania,Friends,2604,17.53
+Australia & Oceania,Solo,806,5.43
+Australia & Oceania,Business,55,0.37
+Europe,Couples,6827,51.42
+Europe,Family,2731,20.57
+Europe,Friends,2514,18.94
+Europe,Solo,1111,8.37
+Europe,Business,94,0.71

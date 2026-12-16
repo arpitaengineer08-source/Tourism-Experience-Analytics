@@ -1,0 +1,13 @@
+destination,season,visits,avg_rating,pct_of_destination
+Bali,Summer,12105,4.186,26.8
+Bali,Autumn,11586,4.252,25.65
+Bali,Winter,10836,4.107,23.99
+Bali,Spring,10643,4.163,23.56
+Malang,Summer,276,4.46,33.29
+Malang,Autumn,204,4.353,24.61
+Malang,Spring,179,4.346,21.59
+Malang,Winter,170,4.288,20.51
+Yogyakarta,Summer,1867,3.993,26.94
+Yogyakarta,Spring,1711,3.974,24.69
+Yogyakarta,Autumn,1688,4.008,24.35
+Yogyakarta,Winter,1665,4.008,24.02

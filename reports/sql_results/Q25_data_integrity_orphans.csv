@@ -1,0 +1,5 @@
+check_name,orphans
+transactions->users,0
+transactions->attractions,0
+users->cities,0
+attractions->cities,0

@@ -1,0 +1,89 @@
+{
+  "target": "Rating (1-5)",
+  "n_train": 42344,
+  "n_test": 10586,
+  "cv_folds": 3,
+  "selection_rule": "lowest mean cross-validated RMSE on the training split",
+  "best_model": "Random Forest",
+  "models": [
+    {
+      "model": "Linear Regression (Ridge)",
+      "cv_R2": 0.11670904608388637,
+      "cv_RMSE": 0.9120857875459206,
+      "test_MAE": 0.7105554505768771,
+      "test_MSE": 0.8248096161016264,
+      "test_RMSE": 0.9081902972954657,
+      "test_R2": 0.12468391093801134,
+      "train_seconds": 1.8
+    },
+    {
+      "model": "Random Forest",
+      "cv_R2": 0.1437677239953937,
+      "cv_RMSE": 0.8980003112492182,
+      "test_MAE": 0.6976714609343181,
+      "test_MSE": 0.8011958719668661,
+      "test_RMSE": 0.8950954541091504,
+      "test_R2": 0.14974362139803343,
+      "train_seconds": 6.6
+    },
+    {
+      "model": "Gradient Boosting",
+      "cv_R2": 0.13830232285035834,
+      "cv_RMSE": 0.900864613991727,
+      "test_MAE": 0.7007889761848248,
+      "test_MSE": 0.8066939949163285,
+      "test_RMSE": 0.8981614525887472,
+      "test_R2": 0.14390882584842346,
+      "train_seconds": 38.9
+    }
+  ],
+  "baseline_global_mean": {
+    "MAE": 0.7619142917996168,
+    "MSE": 0.942299188064049,
+    "RMSE": 0.9707209630290514,
+    "R2": -2.90017039272783e-08
+  },
+  "baseline_attraction_mean": {
+    "MAE": 0.7306594126055856,
+    "MSE": 0.8612044433252329,
+    "RMSE": 0.9280110146572792,
+    "R2": 0.08606047929323657
+  },
+  "feature_importance_kind": "impurity-based",
+  "feature_importance_grouped": {
+    "AttrAvgRatingHist": 0.21291016796942774,
+    "UserAvgRatingHist": 0.1289494308065381,
+    "AttractionId": 0.11613788429464737,
+    "AttrVisitsHist": 0.09847340300282974,
+    "AttractionType": 0.07613748935580993,
+    "VisitYear": 0.0495400513138758,
+    "VisitSeason": 0.04233155528664522,
+    "VisitMonth": 0.0385531153932428,
+    "UserContinent": 0.034208099525034855,
+    "MonthCos": 0.0319155727652736,
+    "UserRegion": 0.02979630836605875,
+    "UserCountry": 0.029680329942910283,
+    "MonthSin": 0.028516699985905305,
+    "VisitModeName": 0.0278560916739899,
+    "UserVisitsHist": 0.018593225450161826
+  },
+  "permutation_importance_rmse_increase": {
+    "AttractionId": 0.07514904422456643,
+    "VisitYear": 0.006107567821002857,
+    "AttractionType": 0.00476529460149977,
+    "UserContinent": 0.003575114562293239,
+    "UserRegion": 0.001392610289430755,
+    "VisitSeason": 0.001384308773218046,
+    "VisitModeName": 0.000879161317559977,
+    "UserCity": 0.0008041711679127964,
+    "UserCountry": 0.0005645049406468594,
+    "MonthCos": 0.0005460111271565019,
+    "IsDomesticVisitor": 0.00044158530685889374,
+    "AttractionDestination": 0.0004175997227465385,
+    "VisitMonth": -0.00033411744479490874,
+    "MonthSin": -0.0006565183677051575
+  },
+  "residual_mean": -0.004743546451408752,
+  "residual_std": 0.8950828848402417,
+  "test_pred_within_1_star": 0.783015303230682
+}
